@@ -290,6 +290,27 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .controlbar .divider {
+    display: none;
+  }
+
+  .controlbar .control-group {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 6px;
+  }
+
+  .controlbar .preset-group,
+  .controlbar .playback-group {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .controlbar .input-wrap,
+  #applyBtn,
+  .controlbar .speed {
+    grid-column: 1 / -1;
+  }
+
   .controlbar button,
   .controlbar .primary {
     width: 100%;
