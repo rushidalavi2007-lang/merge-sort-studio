@@ -120,3 +120,112 @@
 
   h2 { font-size: 18px; }
 }
+
+/* ===== MOBILE RESPONSIVE ===== */
+@media screen and (max-width: 768px) {
+  .hero-grid,
+  .bottom-grid {
+    display: block !important;
+  }
+
+  .hero-grid > *,
+  .bottom-grid > * {
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+  }
+
+  .topbar {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .top-actions {
+    width: 100% !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+  }
+
+  .controlbar {
+    display: flex !important;
+    flex-wrap: wrap !important;
+  }
+
+  .controlbar button {
+    flex: 1 1 45% !important;
+  }
+
+  .input-wrap {
+    width: 100% !important;
+  }
+
+  .input-wrap input {
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .speed {
+    width: 100% !important;
+  }
+
+  .stage {
+    width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  .bars {
+    min-width: 500px !important;
+  }
+
+  .code-window {
+    width: 100% !important;
+    overflow-x: auto !important;
+  }
+
+  .metrics {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  .partition-map {
+    display: block !important;
+  }
+
+  .zone {
+    width: 100% !important;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+  }
+
+  .learn-grid {
+    display: block !important;
+  }
+
+  .learn-grid > div {
+    margin-bottom: 15px;
+  }
+
+  main {
+    padding: 10px !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .controlbar button {
+    flex: 1 1 100% !important;
+  }
+
+  .metrics {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .brand-title {
+    font-size: 20px !important;
+  }
+
+  h2 {
+    font-size: 18px !important;
+  }
+}
