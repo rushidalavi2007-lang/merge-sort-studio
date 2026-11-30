@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MergeSort Studio — C++ DSA Interactive</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+<div class="app">
+
+<header class="topbar">
+<div class="brand">
+<div class="brand-mark">M</div>
+<div>
+<div class="brand-title">MergeSort <span>Studio</span></div>
+<div class="brand-sub">Unit II • DSA Interactive • C++ Implementation</div>
+</div>
+</div>
+
+<div class="top-actions">
+<button id="soundBtn">🔊 Sound: ON</button>
+<button id="copyBtn">📋 Copy C++</button>
+<button id="themeBtn">☾</button>
+</div>
+</header>
+
+<main>
+
+<section class="controlbar panel">
+<div class="input-wrap">
+<label>ARRAY INPUT</label>
+<input id="arrayInput" value="38, 12, 27, 43, 9, 31, 18, 25">
+</div>
+
+<button id="applyBtn" class="primary">Apply Array</button>
+<div class="divider"></div>
+
+<button id="defaultBtn">↺ Default</button>
+<button id="sortedBtn">⚡ Sorted</button>
+<button id="reverseBtn">🔥 Reverse</button>
+<button id="randomBtn">🎲 Random</button>
+
+<div class="divider"></div>
+
+<button id="playBtn" class="primary">▶ Play</button>
+<button id="prevBtn">⏮ Prev</button>
+<button id="nextBtn">Next ⏭</button>
+<button id="resetBtn">Reset</button>
+
+<div class="speed">
+<span>Speed</span>
+<input id="speed" type="range" min="0.5" max="3" step="0.5" value="1">
+<b id="speedValue">1×</b>
+</div>
+</section>
+
+<section class="hero-grid">
+
+<div class="panel stage-panel">
+
+<div class="stage-head">
+<div>
+<div class="eyebrow">ARRAY EXECUTION STAGE</div>
+<h2 id="stageTitle">Ready to split</h2>
+</div>
+
+<div class="progress-meta">
+<span id="passBadge">Merge Pass 0</span>
+<span id="stepBadge">Step 0 / 0</span>
+</div>
+</div>
+
+<div class="legend">
+<span><i class="dot normal"></i> Unprocessed</span>
+<span><i class="dot split"></i> Split Range</span>
+<span><i class="dot compare"></i> Comparing</span>
+<span><i class="dot take"></i> Taking Value</span>
+<span><i class="dot fixed"></i> Merged</span>
+</div>
+
+<div class="stage">
+<div class="stage-glow"></div>
+<div id="callout" class="callout">Initial array loaded</div>
+<div id="bars" class="bars"></div>
+</div>
+
+<div class="timeline-row">
+<span>Timeline</span>
+<input id="timeline" type="range" min="0" max="0" value="0">
+</div>
+
+<div id="message" class="message">
+Click <b>Play</b> or <b>Next</b> to begin Merge Sort.
+</div>
+
+<div class="metrics">
+<div><span>LEFT</span><strong id="lowMetric">—</strong></div>
+<div><span>MID</span><strong id="midMetric">—</strong></div>
+<div><span>RIGHT</span><strong id="highMetric">—</strong></div>
+<div><span>COMPARISONS</span><strong id="comparisonMetric">0</strong></div>
+<div><span>MERGES</span><strong id="mergeMetric">0</strong></div>
+</div>
+
+</div>
+
+<aside class="panel trace-panel">
+
+<div class="trace-head">
+<div>
+<div class="eyebrow">C++ LIVE TRACE</div>
+<h2>Merge Sort • Top-Down</h2>
+</div>
+<span class="tag">C++17</span>
+</div>
+
+<div class="code-window">
+
+<div class="code-top">
+<span></span><span></span><span></span>
+<em>mergesort.cpp</em>
+</div>
+
+<pre id="code"><code>
+<span data-line="1"><span class="type">void</span> <span class="fn">mergeSort</span>(<span class="type">int</span> a[], <span class="type">int</span> left, <span class="type">int</span> right) {</span>
+<span data-line="2">    <span class="kw">if</span> (left &gt;= right) <span class="kw">return</span>;</span>
+<span data-line="3">    <span class="type">int</span> mid = left + (right - left) / <span class="num">2</span>;</span>
+<span data-line="4">    <span class="fn">mergeSort</span>(a, left, mid);</span>
+<span data-line="5">    <span class="fn">mergeSort</span>(a, mid + <span class="num">1</span>, right);</span>
+<span data-line="6">    <span class="fn">merge</span>(a, left, mid, right);</span>
+<span data-line="7">}</span>
+<span data-line="8"><span class="type">void</span> <span class="fn">merge</span>(<span class="type">int</span> a[], <span class="type">int</span> left, <span class="type">int</span> mid, <span class="type">int</span> right) {</span>
+<span data-line="9">    <span class="type">int</span> i = left, j = mid + <span class="num">1</span>;</span>
+<span data-line="10">    <span class="kw">while</span> (i &lt;= mid &amp;&amp; j &lt;= right) {</span>
+<span data-line="11">        <span class="kw">if</span> (a[i] &lt;= a[j]) temp.push_back(a[i++]);</span>
+<span data-line="12">        <span class="kw">else</span> temp.push_back(a[j++]);</span>
+<span data-line="13">    }</span>
+<span data-line="14">    <span class="fn">copy</span>(temp.begin(), temp.end(), a + left);</span>
+<span data-line="15">}</span>
+</code></pre>
+
+</div>
+
+<div class="complexity">
+<div><span>Best Case</span><b>O(n log n)</b></div>
+<div><span>Average</span><b>O(n log n)</b></div>
+<div><span>Worst Case</span><b>O(n log n)</b></div>
+<div><span>Space</span><b>O(n)</b></div>
+</div>
+
+<div class="trace-tip">
+<div class="tip-icon">↕</div>
+<div>
+<b>Watch the merge</b>
+<p>Merge Sort repeatedly splits the range, then combines two sorted halves into one larger sorted range.</p>
+</div>
+</div>
+
+</aside>
+</section>
+
+<section class="bottom-grid">
+
+<div class="panel partition-panel">
+<div class="panel-title">
+<div>
+<div class="eyebrow">MERGE MAP</div>
+<h2>Current operation</h2>
+</div>
+<span id="rangeLabel">[ 0 … 7 ]</span>
+</div>
+
+<div class="partition-map">
+<div class="zone left-zone">
+<span>LEFT HALF</span>
+<strong id="leftValues">—</strong>
+</div>
+
+<div class="zone mid-zone">
+<span>MERGE</span>
+<strong id="pivotValue">—</strong>
+</div>
+
+<div class="zone right-zone">
+<span>RIGHT HALF</span>
+<strong id="rightValues">—</strong>
+</div>
+</div>
+</div>
+
+<div class="panel recursion-panel">
+<div class="panel-title">
+<div>
+<div class="eyebrow">RECURSION</div>
+<h2>Divide → merge</h2>
+</div>
+</div>
+
+<div id="tree" class="tree"></div>
+</div>
+
+</section>
+
+<section class="panel learn-panel">
+
+<div class="panel-title">
+<div>
+<div class="eyebrow">MERGE SORT IN ONE VIEW</div>
+<h2>How the algorithm works</h2>
+</div>
+</div>
+
+<div class="learn-grid">
+
+<div>
+<b>01</b>
+<h3>Divide</h3>
+<p>Split the array into two smaller halves until every range contains one element.</p>
+</div>
+
+<div>
+<b>02</b>
+<h3>Compare</h3>
+<p>Look at the front values of the two sorted halves and choose the smaller one.</p>
+</div>
+
+<div>
+<b>03</b>
+<h3>Merge</h3>
+<p>Copy chosen values into one growing sorted range, then append any remainder.</p>
+</div>
+
+<div>
+<b>04</b>
+<h3>Repeat</h3>
+<p>Continue merging larger sorted ranges until the entire array is sorted.</p>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+MergeSort Studio • Interactive C++ DSA Learning Tool
+</footer>
+
+</div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
